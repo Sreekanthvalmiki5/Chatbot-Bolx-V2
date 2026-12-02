@@ -1,0 +1,1 @@
+Chatbot-bolx-v2 is a chabot application for the wms Software which the user can ask queries in natural language to the data the chatbot answers from the database.
