@@ -1,0 +1,41 @@
+domain: customer
+description: The logged-in client's own account and fulfillment settings.
+
+tables:
+  - name: chat.v_customer
+    description: >
+      The logged-in client's OWN account. Always exactly 1 row, already filtered.
+      For "my / our / we / us" questions, select from it with NO WHERE clause.
+    columns:
+      customer_code: our client code, e.g. CUST0195
+      customer_name: our company name
+      parent_customer_id: parent account id, 0 means no parent
+      is_active: true if our account is active
+      order_type: our order type, B2B or B2C
+      contact_name: our main contact person
+      city: our city
+      state_name: our state or province
+      country: our country code
+      csm_name: our customer success manager, may be empty
+      supervisor_name: our warehouse supervisor, may be empty
+      order_cutoff_time: daily cutoff time for same-day shipping, may be empty
+      allow_backorders: true if orders are accepted without stock
+      short_ship: true if partial shipments are allowed
+      allow_cash_on_delivery: true if cash on delivery is allowed
+      b2c_min_days_to_expire: minimum shelf life in days for B2C orders
+      b2b_min_days_to_expire: minimum shelf life in days for B2B orders
+      measurement_system: Metric or Imperial, may be empty
+      created_at: when our account was created
+    sample_questions:
+      - what is my company name
+      - what is our customer code
+      - is our account active
+      - who is our main contact
+      - where are we located
+      - who is our CSM
+      - who is our supervisor
+      - what is our order cutoff time
+      - are backorders allowed
+      - is short shipping enabled
+      - do we allow cash on delivery
+      - what is the minimum shelf life for B2B orders
